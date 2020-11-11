@@ -76,6 +76,9 @@ function removeWhiteSpace(data){
 
 # RDW data
 
+Het eerste wat mij meteen opvalt als ik het SurveyData opschonen vergelijk met het opschonen van de RDWData, is dat er een duidelijk verschil is in mijn begrip van de map en filter functies. Bij de Surveydata maak ik steeds nog een lege array aan terwijl dit natuurlijk niet nodig is. Pas vanaf het opschonen van de RDW data is het functional-programming echt geland en kon ik er super lekker mee aan de slag.
+
+Hieronder volgen de wat complexere leermomenten van functional-programming bij de RDW data:
 
 Ik heb geleerd hoe ik een if statement met map kan gebruiken.
 ```js
@@ -114,5 +117,11 @@ function removeNulls(data){
     return data.filter(result => result !== null);
 }
 ```
+En ik heb natuurlijk ook hier de functional patterns toegepast:
+- Ik heb gewerkt met kleine herbruikbare functies
+- Ik roep alle functies onder elkaar aan, helemaal boven in mijn code zodat de lezer meteen snapt wat er gebeurd in de code
+- Ik geef alle functies comments zodat het nog duidelijker wordt voor de lezer
+- Ik geef alle variabelen van zelf sprekende namen
+
 Voor de rest heb ik allemaal vrij makkelijke filter en map functies gebruikt en hebben niet zoveel toelichting nodig.
 Hier kan je de volledige code bekijken: https://github.com/SimonPlanje/frontend-data/blob/main/frontenddata/index.js
