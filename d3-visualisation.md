@@ -78,3 +78,44 @@ Zo ziet het object er uit van 1 gemeente in de dataset. De arcs worden gebruikt 
       ]
    ]}
 ```
+
+And this was the endresult of the code above:
+![first map visualisation](images/firstmap.PNG)
+
+## Plotten van longitude en latitude van parkeergarages
+
+Om de data te kunnen plotten heb ik de grote dataset van RDW opgeschoont. Ik heb alle waardes die ik uit deze dataset nodig heb in een nieuw JSON bestand gezet en gebruik deze om de parkeergarages op de kaart te plotten.
+
+De code werkt ongeveer hetzelfde als dat ik de kaart van Nederland heb gemaakt. Ik voeg svg's van cirkels toe aan de punten van de dataset en voeg er een class aan toe om ook deze weer te kunnen stylen met d3. cx en cy geven de longitude en latitude van de cirkels aan den projection zorgt ervoor dat deze coordinaten worden omgezet naar pixel data.
+
+```js
+d3.json(
+  "https://raw.githubusercontent.com/SimonPlanje/frontend-data/main/onlineData/longLatDisabled.json"
+).then((data) => {
+  g.selectAll("circle")
+    .data(data)
+    .enter()
+    .append("circle")
+    .attr("class", "parkSpots")
+    .attr(
+      "cx",
+      (d) =>
+        projection([
+          d.accessPointLocation[0].longitude,
+          d.accessPointLocation[0].latitude,
+        ])[0]
+    )
+    .attr(
+      "cy",
+      (d) =>
+        projection([
+          d.accessPointLocation[0].longitude,
+          d.accessPointLocation[0].latitude,
+        ])[1]
+    )
+    .attr("r", "2px");
+});
+```
+
+Zo ziet de visualisatie er nu uit:
+![Plotted dots on the map](images/plottedDots.PNG)
