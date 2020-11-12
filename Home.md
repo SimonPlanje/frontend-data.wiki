@@ -6,4 +6,4 @@ In this Wiki I write down everything I will learn about datavisualisations and h
 (sidenote: The rest of this repo will be written in Dutch)
 
 To start off: the debriefing of the challenge the Volkskrant has given us.  
-[The debrief✍️](https://github.com/SimonPlanje/functional-programming/wiki/Debrief)
+[The debrief✍️](Debrief.md)
