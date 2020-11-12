@@ -123,3 +123,78 @@ Zo ziet de visualisatie er nu uit:
 ## Update toevoegen
 
 Omdat het voor mij lastig wordt om een dataset die niet online mag komen te gebruiken, begin ik met het stuk wat eerst was bedoeld als uitbreiding van het concept. Dit is het toevoegen van de data: invaliden plekken en oplaadpunten. Ik wil per locatie kunnen filteren of er invaliden plekken zijn en/of oplaadpunten.
+
+Hiervoor heb ik een form geschreven met 4 verschillende checkboxes in de html:
+
+```html
+<form>
+  <label
+    ><input type="checkbox" class="checkbox" value="both" checked />Opladen +
+    invaliden</label
+  >
+  <label
+    ><input type="checkbox" class="checkbox" value="charging" checked />Alleen
+    opladen</label
+  >
+  <label
+    ><input type="checkbox" class="checkbox" value="disabled" checked />Alleen
+    invaliden</label
+  >
+  <label
+    ><input type="checkbox" class="checkbox" value="none" checked />Geen
+    invaliden en geen oplaadpunt</label
+  >
+</form>
+```
+
+Nu kan ik deze checkboxes selecteren op de class met d3:
+
+```js
+ d3.selectAll('.checkbox').each(function(d){
+```
+
+Voor elke checkbox schrijf ik een functie om de value van de checkboxes op te halen, en ik herbruik deze variable straks ook om de id's van de cirkels aan de checkboxes te koppelen.
+
+```js
+cb = d3.select(this);
+group = cb.property("value");
+```
+
+Vervolgens schrijf ik een if statement om te checken welk van de geselecteerde checkboxes is gechecked. cd selecteerd hier de property van de checkboxes. Als deze inderdaad 'checked' is dan worden de cirkels geselecteerd aan de hand van de value van de checkboxes. In de dataset heb ik id's toegevoegd aan de parkeerplaatsen die overeenkomen met de values van de checkboxes. Nu kan ik deze dus aan elkaar koppelen door alles te selecteren met .+deValueVanDeCheckbox. Als de checkbox is gechecked dan moet de cirkel worden weergegeven dus is de opacity 1 en heeft het een radius.
+
+```js
+if (cb.property("checked")) {
+  g.selectAll("." + group)
+    .transition()
+    .duration(1000)
+    .style("opacity", 1)
+    .attr("r", radius);
+}
+```
+
+Als de checkbox niet is gechecked gebeurd er het zelfde als hier boven alleen dan wordt er aan de cirkels een opacity 0 en geen radius meegegeven waardoor ze niet meer zichtbaar zijn.
+
+````js
+    else{
+      g.selectAll('.'+group)
+      .transition()
+      .duration(1000)
+      .style('opacity', 0)
+      .attr('r', 0)
+    }
+    ```
+````
+
+Deze functie moet niet altijd blijven lopen daarom staat dit in een functie update(), deze wordt alleen aangeroepen wanneer de checkboxes worden gebruikt, dit kan worden gechecked door de volgende functie buiten deze update() functie te schrijven:
+
+```js
+d3.selectAll(".checkbox").on("change", update);
+```
+
+Als er inderdaad een change is in de checkboxes dan kan update worden aangeroepen en loopt de functie door de cirkels heen.
+
+```js
+update();
+```
+
+Check [hier](https://github.com/SimonPlanje/frontend-data/blob/a400f63cdb45dfd2ed6a262cd571e0337ba18a79/index.js#L305) de volledige functie
