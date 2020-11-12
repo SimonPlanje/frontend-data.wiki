@@ -119,3 +119,7 @@ d3.json(
 
 Zo ziet de visualisatie er nu uit:
 ![Plotted dots on the map](images/plottedDots.PNG)
+
+## Update toevoegen
+
+Omdat het voor mij lastig wordt om een dataset die niet online mag komen te gebruiken, begin ik met het stuk wat eerst was bedoeld als uitbreiding van het concept. Dit is het toevoegen van de data: invaliden plekken en oplaadpunten. Ik wil per locatie kunnen filteren of er invaliden plekken zijn en/of oplaadpunten.
