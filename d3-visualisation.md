@@ -253,3 +253,24 @@ svg
 ```
 
 ![eindresultaat visualisatie](images/endresultFD.PNG)
+
+## Zoom
+
+Als laatst heb ik ook zoom nog toegevoegd als extra interactie.
+Het heeft weinig code nodig, want d3 doet alles voor je met de functie zoom().
+
+```js
+svg.call(d3.zoom().on("zoom", zoomed));
+
+function zoomed({ transform }) {
+  g.attr("transform", transform);
+}
+```
+
+Het is belangrijk dat er een groep wordt aangemaakt, op deze groep wordt dan de zoom functie gezet en dan kan alleen deze groep worden ingezoomd en uitgezoomd.
+
+```js
+const g = svg.append("g");
+```
+
+Alles wat nu wordt aangeroepen met g.selectAll('g').enter.append('') enz.. kan worden gentransformeerd met de muis en scroll.
