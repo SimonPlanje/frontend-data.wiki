@@ -4,6 +4,9 @@
 
 Check [hier](https://github.com/SimonPlanje/frontend-data/wiki/Debrief) de omschrijving van mijn concept zodat je de visualisatie goed kan volgen en snapt welke keuzes ik maak in mijn proces.
 
+(Ik heb mijn concept voor de eerste FD oplevering beperkt tot het loggen van van parkeerplaatsen met en zonder invaliden plekken en oplaadpunten. Dit zou normaal gesproken stap 2 zijn voor de visualisatie maar dit draai ik dus om. Dit heeft te maken met dat ik nog geen reactie had van de Routedatabank of ik hun data online mag gebruiken.)
+![eindresultaat visualisatie](images/endresultFD.PNG)
+
 ## Opschonen van de RDW data
 
 Ik ben begonnen met het opschonen en formateren van de RDW data zodat ik deze kan gebruiken binnen mijn visualisatie. De code hiervan is [hier](https://github.com/SimonPlanje/frontend-data/blob/c3733c91b64363f0b74466aba990f7e7ed010f93/index.js#L20) te vinden, en mijn documentatie en leerdoelen [hier](https://github.com/SimonPlanje/frontend-data/wiki/Opschonen-Data#rdw-data).
@@ -198,3 +201,55 @@ update();
 ```
 
 Check [hier](https://github.com/SimonPlanje/frontend-data/blob/a400f63cdb45dfd2ed6a262cd571e0337ba18a79/index.js#L305) de volledige functie
+
+![dynamisch kleuren plotten](images/dynamicColoring.PNG)
+
+## Legenda
+
+Het volgende doel is om een legenda te maken zodat de gebruiker kan zien wat de waardes van de kleuren zijn die de cirkels hebben. Hiervoor gebruik ik dezelfde kleuren variable als ik heb gebruikt voor het plotten van de cirkels:
+
+```js
+var color = d3
+  .scaleOrdinal()
+  .domain(["none", "both", "disabled", "charging"])
+  .range(["var(--pink2)", "var(--yellow)", "var(--orange)", "var(--lime)"]);
+```
+
+Deze variable kan ik gebruiken als de data voor de legenda, hier staat namelijk alles in wat een legenda nodig heeft. Ik selecteer de svg zodat de legenda niet in de group komt van de kaart, anders zou de legenda mee in en uit zoomen.
+
+```js
+svg.selectAll("svg").data(color.domain());
+```
+
+Voor de legenda gebruik ik cirkels om de kleuren weer te geven met text daarachter. Dus voeg ik de cirkels toe aan de svg. De kleur wordt de waarde d dit komt overeen met de kleuren uit de variable color.
+
+```js
+  .enter().append('circle')
+    .attr('r', 6)
+    .attr('fill', d => color(d))
+    .attr('stroke', d => color(d))
+    .attr('fill-opacity', .3)
+```
+
+Om de cirkels los van elkaar te positioneren gebruik ik de index parameter en transform translate functie. hierbij gaat elke cirkel steeds verder naar onder door elke index weer keer 30 te doen.
+
+```js
+    .attr('transform', (d, i) =>
+        `translate(${100},${i * 30 + 20})`)
+```
+
+Nu staan er 4 cirkels onder elkaar met de goede kleur. Ik pas precies dit zelfde patroon toe alleen dan voor de text. Deze positioneer ik alleen verder naar links zodat het naast de cirkels komt te staan.
+
+```js
+svg
+  .selectAll("svg")
+  .data(color.domain())
+  .enter()
+  .append("text")
+  .text((d) => d)
+  .style("fill", "white")
+  .attr("alignment-baseline", "middle")
+  .attr("transform", (d, i) => `translate(${120},${i * 30 + 20})`);
+```
+
+![eindresultaat visualisatie](images/endresultFD.PNG)
