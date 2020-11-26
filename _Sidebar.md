@@ -9,7 +9,8 @@
 * [Survey- & RDW data opschonen](https://github.com/SimonPlanje/frontend-data/wiki/Opschonen-Data)
 
 ### 📊 d3
-* [d3 visualisatie](https://github.com/SimonPlanje/frontend-data/wiki/d3-visualisation)
+* [D3 visualisatie](https://github.com/SimonPlanje/frontend-data/wiki/d3-visualisation)
+* [D3 update pattern](https://github.com/SimonPlanje/frontend-data/wiki/UpdatePattern)
 * [Curran Course](https://github.com/SimonPlanje/frontend-data/wiki/Curran-Kelleher-Course)
 
 ### 📚 Research
